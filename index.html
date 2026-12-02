@@ -44,35 +44,39 @@ p{margin:0}
 .btn-teal{background:var(--teal);color:var(--cream)}
 .btn-teal:hover{background:var(--teal-3)}
 .btn-line{border:1.5px solid currentColor;background:transparent}
-.link{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--teal-2);display:inline-flex;gap:8px;align-items:center;border-bottom:1.5px solid var(--sand);padding-bottom:4px}
+.link{font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--teal-2);display:inline-flex;gap:8px;align-items:center;border-bottom:1.5px solid var(--sand);padding:12px 0 4px}
 :focus-visible{outline:3px solid var(--water);outline-offset:3px}
 
 /* topo */
 .topbar{background:var(--deep);color:#cfe3e0;font-size:13.5px}
 .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-block:8px;flex-wrap:wrap}
+.topbar a{display:inline-block;padding:4px 0}
 .topbar a{text-decoration:none}
 @media(max-width:600px){.topbar .wrap>span:first-child{display:none}}
-header{position:sticky;top:0;z-index:50;background:rgba(11,59,57,.92);backdrop-filter:blur(10px);color:var(--cream);transition:box-shadow .3s}
+header{position:sticky;top:0;z-index:50;background:rgba(11,59,57,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream);transition:box-shadow .3s}
 header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nav{display:flex;align-items:center;gap:24px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
 .brand svg{width:46px;height:30px;color:var(--cream)}
 .brand b{display:block;font:600 22px/1 var(--serif);letter-spacing:.06em}
 .brand small{display:block;font-size:10.5px;letter-spacing:.32em;margin-top:4px;opacity:.85}
-.menu{display:flex;gap:22px;margin-left:auto;list-style:none;padding:0}
+.menu{display:flex;gap:22px;margin:0 0 0 auto;list-style:none;padding:0}
 .menu a{text-decoration:none;font-size:15px;opacity:.9;padding:6px 0;border-bottom:1.5px solid transparent}
 .menu a:hover{opacity:1;border-color:var(--sand)}
+.menu .mcta{display:none}
 .burger{display:none;margin-left:auto;background:none;border:0;color:var(--cream);width:44px;height:44px;cursor:pointer}
 @media(max-width:1020px){
-  .menu{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:var(--teal);padding:8px max(5vw,18px) 20px;display:none}
+  .menu{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:0;background:var(--teal);padding:4px max(5vw,18px) 22px;display:none;max-height:calc(100svh - 76px);overflow-y:auto;box-shadow:0 20px 30px rgba(0,0,0,.25)}
   .menu.open{display:flex}
+  .menu .mcta{display:block;margin-top:16px;border:0}
+  .menu .mcta a{display:flex;border:0;opacity:1}
   .menu a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
   .burger{display:block}
   .nav .btn{display:none}
 }
 
 /* hero */
-.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:var(--cream);background:var(--teal)}
+.hero{position:relative;min-height:min(88vh,820px);min-height:min(88svh,820px);display:flex;align-items:flex-end;color:var(--cream);background:var(--teal)}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,40,38,.15) 0%,rgba(7,40,38,.05) 35%,rgba(7,40,38,.75) 72%,var(--teal) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:150px}
@@ -90,6 +94,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .bk form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;padding:22px;align-items:end}
 .f label{display:block;font-size:13px;font-weight:600;color:var(--teal-2);margin-bottom:6px}
 .f input,.f select{width:100%;height:50px;border:1.5px solid #d9d2c4;border-radius:10px;padding:0 12px;font:16px var(--sans);color:var(--ink);background:#fff}
+@supports (-webkit-touch-callout:none){.f input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:46px}}
 .step{display:flex;align-items:center;height:50px;border:1.5px solid #d9d2c4;border-radius:10px;overflow:hidden}
 .step button{width:46px;height:100%;border:0;background:#f4efe6;font-size:20px;color:var(--teal);cursor:pointer}
 .step output{flex:1;text-align:center;font-weight:600}
@@ -132,7 +137,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .feat h3{font-size:25px}
 .feat p{color:#bcd3cf;margin-top:8px;font-size:15.5px}
 @media(max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.feats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 10px;scroll-padding-inline:max(5vw,18px)}.feat{flex:0 0 78%;scroll-snap-align:start}}
 
 /* crianças */
 .kids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
@@ -150,7 +155,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0}
 .nums div{border-top:2px solid var(--sand);padding-top:12px}
 .nums b{display:block;font:600 clamp(34px,4vw,46px)/1 var(--serif);color:var(--teal)}
-.nums span{font-size:14px;color:var(--muted)}
+.nums span{font-size:14px;color:var(--muted);display:block;line-height:1.35;margin-top:6px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about img{order:-1}}
 
 /* carrossel */
@@ -174,7 +179,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .moments .t{grid-row:span 2}
 .moments .w{grid-column:span 2}
 .moments figcaption{position:absolute;left:12px;bottom:12px;background:rgba(7,40,38,.78);color:var(--cream);font-size:13.5px;padding:6px 12px;border-radius:999px}
-@media(max-width:860px){.moments{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}}
+@media(max-width:860px){.moments{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense}}
 
 /* galeria com legendas */
 .shot{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;color:var(--cream)}
@@ -190,6 +195,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .trio img{border-radius:var(--r);aspect-ratio:3/4;object-fit:cover;width:100%}
 .trio img:nth-child(2){transform:translateY(-28px)}
 @media(max-width:860px){.shoot{grid-template-columns:minmax(0,1fr)}.trio img:nth-child(2){transform:none}}
+@media(max-width:520px){.trio{grid-template-columns:1fr 1fr}.trio img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}.trio img{aspect-ratio:1}}
 
 /* datas */
 .dates{position:relative;color:var(--cream);background:var(--deep)}
@@ -207,6 +213,7 @@ header.solid{box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .contact li{display:flex;gap:14px;align-items:flex-start}
 .contact svg{flex:none;width:24px;height:24px;color:var(--water);margin-top:2px}
 .contact b{display:block;font-size:14px;color:var(--teal-2)}
+.contact a{display:inline-block;padding:8px 0}
 @media(max-width:860px){.loc{grid-template-columns:minmax(0,1fr)}}
 
 /* rodapé */
@@ -217,10 +224,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 .legal{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-top:48px}.fgrid>div:first-child{grid-column:1/-1}.fgrid>div:last-child{grid-column:1/-1}}
+footer ul a{display:inline-block;padding:6px 0}footer ul{gap:2px}
 
 .wa{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .wa svg{width:32px;height:32px}
+@media(max-width:600px){.wa{width:54px;height:54px;right:14px;bottom:14px}.wa svg{width:28px;height:28px}}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .rv.on{opacity:1;transform:none}
@@ -269,10 +278,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
       <li><a href="#momentos">Momentos</a></li>
       <li><a href="#ensaios">Ensaios</a></li>
       <li><a href="#localizacao">Localização</a></li>
+      <li class="mcta"><a class="btn btn-gold" href="#reserva">Faça sua reserva</a></li>
     </ul>
     <a class="btn btn-gold" href="#reserva">Faça sua reserva</a>
     <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" width="28" height="28"><path id="bgi" d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
   </nav>
 </header>
@@ -281,7 +291,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 <section class="hero">
   <img src="img/hero.jpg" alt="Piscina do Paradise Garden com espreguiçadeiras azuis, ciprestes e o prédio de vidro ao fundo">
   <div class="wrap">
-    <svg class="sun"><use href="#sun"/></svg>
     <h1>O espaço que o seu evento merece</h1>
     <p>Piscina, salão climatizado, hospedagem e muita natureza para casamentos, aniversários e fins de semana inesquecíveis.</p>
     <span class="place">São Cândido – Minas Gerais</span>
@@ -315,7 +324,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <div class="wrap">
     <div class="head rv">
       <div>
-        <div class="kicker"><svg><use href="#sun"/></svg>Para cada momento</div>
+        <div class="kicker">Para cada momento</div>
         <h2>Escolha a sua ocasião</h2>
       </div>
       <a class="link" href="https://wa.me/5531996404724" target="_blank" rel="noopener">Consultar datas →</a>
@@ -356,7 +365,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <div class="split rv">
     <img src="img/suite.jpg" alt="Suíte com banheira de hidromassagem e bancada de madeira" loading="lazy">
     <div class="in">
-      <div class="kicker" style="color:var(--sand)"><svg><use href="#sun"/></svg>Evento + hospedagem</div>
+      <div class="kicker" style="color:var(--sand)">Evento + hospedagem</div>
       <h2>Celebre e fique para aproveitar</h2>
       <p>São 9 quartos para acomodar aproximadamente 30 pessoas, além de uma suíte com banheira de hidromassagem, ideal para a preparação da noiva. Reúna a família e os amigos para aproveitar juntos.</p>
       <a class="btn btn-gold wa-link" data-msg="Olá! Quero saber sobre evento com hospedagem no Paradise Garden." href="#">Confira</a>
@@ -365,10 +374,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 </section>
 
 <section class="band dark" id="estrutura" style="margin-top:clamp(56px,8vw,112px)">
-  <svg class="rays"><use href="#sun"/></svg>
   <div class="wrap">
     <div class="rv">
-      <div class="kicker"><svg><use href="#sun"/></svg>Tudo em um só lugar</div>
+      <div class="kicker">Tudo em um só lugar</div>
       <h2>Uma estrutura completa para o seu dia</h2>
       <p class="lead">Você traz os convidados e os ingredientes. O resto o Paradise Garden já tem.</p>
     </div>
@@ -401,7 +409,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
       <img src="img/campo.jpg" alt="Crianças jogando bola no gramado" loading="lazy">
     </div>
     <div class="rv">
-      <div class="kicker"><svg><use href="#sun"/></svg>Crianças</div>
+      <div class="kicker">Crianças</div>
       <h2>Aqui, a diversão dos pequenos tem espaço</h2>
       <p class="lead">Enquanto os adultos aproveitam a festa, as crianças brincam ao ar livre em um ambiente seguro e cercado de natureza.</p>
       <ul class="checks">
@@ -417,7 +425,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 <section class="band" style="background:var(--white)">
   <div class="wrap about">
     <div class="rv">
-      <div class="kicker"><svg><use href="#sun"/></svg>O Paradise Garden</div>
+      <div class="kicker">O Paradise Garden</div>
       <h2>Natureza, conforto e leveza em São Cândido</h2>
       <p class="lead">Cercado de montanhas, jardins floridos e ciprestes, o Paradise Garden foi pensado para receber seu evento do começo ao fim: da preparação da noiva ao último mergulho na piscina. Desacelere, aproveite o verde e guarde cada pôr do sol na memória.</p>
       <div class="nums">
@@ -435,7 +443,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <div class="wrap">
     <div class="head rv">
       <div>
-        <div class="kicker"><svg><use href="#sun"/></svg>Momentos reais</div>
+        <div class="kicker">Momentos reais</div>
         <h2>Histórias que já aconteceram aqui</h2>
         <p class="lead">Casamentos, cerimônias e encontros de família que fizeram do Paradise Garden o cenário do grande dia.</p>
       </div>
@@ -455,7 +463,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <div class="wrap">
     <div class="head rv">
       <div>
-        <div class="kicker"><svg><use href="#sun"/></svg>Viva o Paradise</div>
+        <div class="kicker">Viva o Paradise</div>
         <h2>Pequenos detalhes, grandes lembranças</h2>
       </div>
       <div class="arrows"><button type="button" data-rail="gal" data-dir="-1" aria-label="Anterior">←</button><button type="button" data-rail="gal" data-dir="1" aria-label="Próximo">→</button></div>
@@ -467,7 +475,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 <section class="band" id="ensaios" style="background:var(--cream-2)">
   <div class="wrap shoot">
     <div class="rv">
-      <div class="kicker"><svg><use href="#sun"/></svg>Ensaios e campanhas</div>
+      <div class="kicker">Ensaios e campanhas</div>
       <h2>O cenário ideal para destacar sua coleção</h2>
       <p class="lead">Fotógrafos, lojas e criadores de conteúdo também encontram aqui jardins, deck de madeira, piscina e paredes de vidro para ensaios e campanhas. Suas melhores fotos também podem ser aqui.</p>
       <div style="margin-top:28px"><a class="btn btn-teal wa-link" data-msg="Olá! Gostaria de consultar condições para um ensaio/campanha no Paradise Garden." href="#">Consultar condições</a></div>
@@ -484,7 +492,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <img src="img/por-do-sol.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="rv">
-      <div class="kicker" style="color:var(--sand)"><svg><use href="#sun"/></svg>Agenda</div>
+      <div class="kicker" style="color:var(--sand)">Agenda</div>
       <h2>O Ano Novo já foi reservado!</h2>
       <p>As datas mais disputadas acabam rápido. Conte pra gente quando e o que você quer celebrar e receba as datas disponíveis direto no seu WhatsApp.</p>
     </div>
@@ -500,17 +508,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
 <section class="band" id="localizacao">
   <div class="wrap loc">
     <div class="rv">
-      <div class="kicker"><svg><use href="#sun"/></svg>Como chegar</div>
+      <div class="kicker">Como chegar</div>
       <h2>Estamos em São Cândido – MG</h2>
       <ul class="contact">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Endereço</b>São Cândido – Minas Gerais<br><small style="color:var(--muted)">Endereço completo enviado na confirmação da reserva.</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Endereço</b>Paradise Garden Event Space<br>São Cândido – Minas Gerais</span></li>
         <li><svg><use href="#wa"/></svg><span><b>WhatsApp</b><a href="https://wa.me/5531996404724" target="_blank" rel="noopener">(31) 99640-4724</a></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><a href="https://www.instagram.com/paradisegardenmg/" target="_blank" rel="noopener">@paradisegardenmg</a></span></li>
       </ul>
-      <a class="btn btn-teal" href="https://www.google.com/maps/search/?api=1&query=S%C3%A3o+C%C3%A2ndido+MG" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      <a class="btn btn-teal" href="https://www.google.com/maps/place/Paradise+Garden+Event+Space/@-19.4560396,-42.2895082,17z/data=!3m1!4b1!4m6!3m5!1s0xb00d000d2a5b53:0xa262dca1ce11a435!8m2!3d-19.4560396!4d-42.2869333!16s%2Fg%2F11vrtvkx8g" target="_blank" rel="noopener">Ver rota no Google Maps</a>
     </div>
     <div class="map rv">
-      <iframe title="Mapa de São Cândido – MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=S%C3%A3o%20C%C3%A2ndido%2C%20MG&z=13&output=embed"></iframe>
+      <iframe title="Mapa do Paradise Garden Event Space em São Cândido – MG" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-19.4560396,-42.2869333+(Paradise+Garden+Event+Space)&z=16&output=embed"></iframe>
     </div>
   </div>
 </section>
@@ -520,12 +528,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--cream)}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="brand" href="#inicio"><svg><use href="#sun"/></svg><span><b>PARADISE GARDEN</b><small>EVENT SPACE</small></span></a>
+        <a class="brand" href="#inicio"><span><b>PARADISE GARDEN</b><small>EVENT SPACE</small></span></a>
         <p style="margin-top:16px;max-width:34ch">O espaço que o seu evento merece. Casamentos, festas, ensaios e hospedagem em São Cândido – MG.</p>
       </div>
       <div><h4>O espaço</h4><ul><li><a href="#estrutura">Estrutura</a></li><li><a href="#hospedagem">Hospedagem</a></li><li><a href="#criancas">Crianças</a></li><li><a href="#momentos">Momentos</a></li></ul></div>
       <div><h4>Eventos</h4><ul><li><a href="#ocasioes">Casamentos</a></li><li><a href="#ocasioes">Aniversários</a></li><li><a href="#ocasioes">Fins de semana</a></li><li><a href="#ensaios">Ensaios e campanhas</a></li></ul></div>
-      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5531996404724" target="_blank" rel="noopener">(31) 99640-4724</a></li><li><a href="https://www.instagram.com/paradisegardenmg/" target="_blank" rel="noopener">@paradisegardenmg</a></li><li>São Cândido – MG</li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5531996404724" target="_blank" rel="noopener">(31) 99640-4724</a></li><li><a href="https://www.instagram.com/paradisegardenmg/" target="_blank" rel="noopener">@paradisegardenmg</a></li><li><a href="https://www.google.com/maps/place/Paradise+Garden+Event+Space/@-19.4560396,-42.2895082,17z/data=!3m1!4b1!4m6!3m5!1s0xb00d000d2a5b53:0xa262dca1ce11a435!8m2!3d-19.4560396!4d-42.2869333!16s%2Fg%2F11vrtvkx8g" target="_blank" rel="noopener">São Cândido – MG (mapa)</a></li></ul></div>
     </div>
     <div class="legal"><span>© <span id="yr">2026</span> Paradise Garden · Event Space</span><span>Site desenvolvido por <a href="https://www.instagram.com/dev_abelardo/" target="_blank" rel="noopener">Abelardo</a></span></div>
   </div>
@@ -561,14 +569,16 @@ const $=s=>document.querySelector(s);
 $('#rooms').innerHTML=rooms.map(r=>`<article class="room"><img src="img/${r[0]}.jpg" alt="${r[1]}" loading="lazy"><div class="in"><h3 style="color:var(--teal)">${r[1]}</h3><p>${r[2]}</p></div></article>`).join('');
 $('#gal').innerHTML=gal.map(g=>`<figure class="shot" style="margin:0"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><div><h3>${g[1]}</h3><p>${g[2]}</p></div></figure>`).join('');
 
-const go=msg=>{const a=$('#waGo');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;a.click();};
+const go=msg=>{const u=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;if(matchMedia('(pointer:coarse)').matches){location.href=u;return;}const a=$('#waGo');a.href=u;a.click();};
 document.querySelectorAll('.wa-link').forEach(a=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`;a.target='_blank';a.rel='noopener';});
 
 /* header + menu */
 const hd=$('header');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>20),{passive:true});
 const bg=$('#burger'),mn=$('#menu');
-bg.addEventListener('click',()=>{const o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o);});
-mn.addEventListener('click',e=>{if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded','false');}});
+const bgi=document.getElementById('bgi');const setM=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');bgi.setAttribute('d',o?'M5 5l14 14M19 5 5 19':'M3 6h18M3 12h18M3 18h18');};
+bg.addEventListener('click',()=>setM(!mn.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false);});
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false);});
 
 /* reserva */
 let mode='evento';
